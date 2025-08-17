@@ -1,0 +1,195 @@
+/* CSS Variables for consistent theming */
+:root {
+    --primary-color: rgb(36, 36, 71);
+    --primary-light: rgb(58, 53, 106);
+    --background-color: rgb(242, 239, 239);
+    --text-light: rgb(224, 212, 212);
+    
+    /* Base font size for reference */
+    --base-font-size: 16px;
+    --base-font-size-mobile: 14px;
+}
+
+/* Set base font size */
+html {
+    font-size: var(--base-font-size);
+}
+
+/* General Reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+body {
+    font-family: sans-serif;
+    background-color: var(--background-color);
+    line-height: 1.5;
+}
+
+header {
+    background-color: var(--primary-color);
+    color: white;
+    font-size: 1.5rem;
+    text-align: center;
+    padding: 1.5rem;
+    position: sticky;
+    top: 0;
+    box-shadow: 0 5px 7px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+}
+
+h2 {
+    text-align: center;
+    margin-top: 3.75rem;
+    color: black;
+    font-size: 1.875rem;
+    font-weight: bold;
+}
+
+.table_container {
+    max-width: 1000px;
+    margin: 1.25rem auto;
+    background-color: white;
+    padding: 1.875rem 0.625rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    z-index: -1;
+}
+
+
+/* Table styling */
+table {
+    width: 100%;
+    border: 1px solid black;
+    border-collapse: collapse;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+thead {
+    color: var(--text-light);
+    position: sticky;
+    top: 7px;
+}
+
+thead th {
+    position: sticky;
+    top: 4.5625rem;
+    background-color: var(--primary-color);
+    z-index: 5;
+}
+
+tbody {
+    background-color: white;
+}
+
+/* Alternating row colors */
+tbody tr:nth-child(even) {
+    background-color: #f8f9fa;
+}
+
+tbody tr:nth-child(odd) {
+    background-color: white;
+}
+
+th, td {
+    padding: 0.625rem;
+    text-align: left;
+    border: 1px solid black;
+}
+
+/* hover effect for better interactivity */
+tbody tr:hover {
+    background-color: #e3f2fd;
+    transition: background-color 0.2s ease;
+}
+
+footer {
+    background-color: var(--primary-color);
+    color: white;
+    text-align: center;
+    padding: 1.25rem;
+    position: sticky;
+    bottom: 0;
+    font-size: 0.75rem;
+    z-index: 10;
+}
+
+/* Responsive table on smaller screens */
+@media (max-width: 768px) {
+
+    /* Reduce font sizes for mobile */
+    html {
+        font-size: var(--base-font-size-mobile);
+    }
+
+    header {
+        min-width: 400px;
+        font-size: 1.25rem;
+        padding: 1rem;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+        margin-top: 2.5rem;
+    }
+
+    table, tbody, th, td, tr, thead {
+        display: block;
+        /* white-space: wrap; */
+    }
+
+    .table_container {
+        min-width: 400px;
+        background-color: white;
+    }
+
+    table {
+        min-width: 380px;
+        border-color: white;
+        /* border: 1px solid black; */
+    }
+
+    thead {
+        display: none;
+    }
+
+    tbody {
+        border-color: white;
+    }
+
+    tbody tr {
+        margin-bottom: 20px;
+        border-bottom: 2px solid;
+        /* white-space: wrap; */
+    }
+
+    td {
+        padding-left: 30%;
+        position: relative;
+        font-size: 0.8125rem;
+        padding: 8px 8px 8px 30%;
+        /* white-space: wrap;    */
+    }
+
+    td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 10px;
+        padding-left: 10px;
+        font-weight: bold;
+        font-size: 0.75rem;
+        /* white-space: wrap; */
+    }
+
+    tbody tr:hover {
+        background-color: #e3f2fd;
+        transition: background-color 0.2s ease;
+    }
+
+    footer {
+        min-width: 400px;
+        font-size: 0.625rem;
+        padding: 0.625rem;
+    }
+}
